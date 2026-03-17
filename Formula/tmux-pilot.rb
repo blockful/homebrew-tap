@@ -1,33 +1,39 @@
 class TmuxPilot < Formula
   desc "A TUI for managing tmux sessions"
   homepage "https://github.com/blockful/tmux-pilot"
-  version "0.1.0"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/blockful/tmux-pilot/releases/download/v0.1.0/tmux-pilot_Darwin_arm64.tar.gz"
-      sha256 "af1284ac419e5cd9b6624a50762b8c4aff604c37a5608b99a36dc6700cc0bd81"
+      url "https://github.com/blockful/tmux-pilot/releases/download/v0.2.0/tmux-pilot_Darwin_arm64.tar.gz"
+      sha256 "8476795512b01686c97325e053a8248a27cc89fbcfb83ba2524b7bc86bb28456"
     end
     on_intel do
-      url "https://github.com/blockful/tmux-pilot/releases/download/v0.1.0/tmux-pilot_Darwin_x86_64.tar.gz"
-      sha256 "fe5e4c25aedae7c478f156dabf202c0cff47df899bc594d51053d1337fa08d81"
+      url "https://github.com/blockful/tmux-pilot/releases/download/v0.2.0/tmux-pilot_Darwin_x86_64.tar.gz"
+      sha256 "2f34badade000ac9bcf68a513e98d77e69dffefce9695b9d61fb7b1d8be42944"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/blockful/tmux-pilot/releases/download/v0.1.0/tmux-pilot_Linux_arm64.tar.gz"
-      sha256 "4f147b7a13e72280ee30a9080e928b06dbe1f0da819b7de8eb275fe9463158f5"
+      url "https://github.com/blockful/tmux-pilot/releases/download/v0.2.0/tmux-pilot_Linux_arm64.tar.gz"
+      sha256 "3600748ecd101319e5755ba7e48d4f4711e4345b4431d31c8ab86a67e729e211"
     end
     on_intel do
-      url "https://github.com/blockful/tmux-pilot/releases/download/v0.1.0/tmux-pilot_Linux_x86_64.tar.gz"
-      sha256 "7619330d32c9c1f02389bcb36600efe4dde9522aef3fe0e3b59bcbbe79e9425e"
+      url "https://github.com/blockful/tmux-pilot/releases/download/v0.2.0/tmux-pilot_Linux_x86_64.tar.gz"
+      sha256 "f8ab540a69ea3482729c213ab8146cff3ed52a9019eeb3680d3768ec67e47c98"
     end
   end
 
   def install
     bin.install "tmux-pilot"
+  end
+
+  def caveats
+    <<~EOS
+      Run `tmux-pilot --setup` to automatically configure the tmux keybinding.
+    EOS
   end
 
   test do
